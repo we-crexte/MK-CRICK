@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Syne", sans-serif;
+  --font-accent: "Bebas Neue", sans-serif;
+
+  --color-primary: #1a6b3c;
+  --color-primary-light: #2d9e5f;
+  --color-accent: #f5a623;
+  --color-dark: #0d1f17;
+  --color-background: #f8faf9;
+  --color-light-gray: #e8f0eb;
+  --color-footer-dark: #0d2b1a;
+
+  --radius-v-large: 16px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-dark font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-linear-to-r from-primary to-primary-light text-white px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 active:scale-95 shadow-md;
+  }
+  .btn-accent {
+    @apply bg-accent text-dark px-6 py-3 rounded-full font-semibold transition-all hover:scale-105 active:scale-95 shadow-md;
+  }
+  .glass-nav {
+    @apply bg-white/70 backdrop-blur-md border-b border-white/20 sticky top-0 z-50;
+  }
+  .card-premium {
+    @apply bg-white rounded-v-large p-6 shadow-xs border border-light-gray transition-all hover:shadow-lg;
+  }
+}
+
+.faint-pitch-pattern {
+  background-image: linear-gradient(rgba(26, 107, 60, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 107, 60, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
